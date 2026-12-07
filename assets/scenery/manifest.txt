@@ -1,0 +1,9 @@
+slab 556 542 0 0 slab.rgba
+rocks 546 539 0 0 rocks.rgba
+gate_metal 558 537 0 0 gate_metal.rgba
+crystals 521 537 0 0 crystals.rgba
+door_wood 552 555 0 0 door_wood.rgba
+tile_top 552 90 0 0 tile_top.rgba
+tile_fill 200 200 0 0 tile_fill.rgba
+bg_far 1780 540 0 0 bg_far.rgba
+bg_near 2875 415 0 0 bg_near.rgba

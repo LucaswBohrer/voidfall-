@@ -1,0 +1,6 @@
+potion 347 483 0 0 potion.rgba
+armor 604 548 0 0 armor.rgba
+sword 223 751 0 0 sword.rgba
+scrap 616 438 0 0 scrap.rgba
+chest 555 416 0 0 chest.rgba
+rune 247 259 0 0 rune.rgba

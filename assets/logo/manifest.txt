@@ -1,0 +1,1 @@
+logo 1920 600 0 0 logo.rgba

@@ -1,0 +1,46 @@
+# VOIDFALL — Makefile do build de PC (Linux / Windows via MSYS2-MinGW)
+#
+# Uso:
+#   make -f Makefile.pc            # compila ./voidfall-pc
+#   make -f Makefile.pc run        # compila e roda
+#   make -f Makefile.pc smoke      # roda 3600 frames com piloto automático
+#   make -f Makefile.pc clean
+#
+# Dependências (Linux):  libsdl2-dev libsdl2-ttf-dev
+#   sudo apt install libsdl2-dev libsdl2-ttf-dev
+# Dependências (Windows, MSYS2 MINGW64):
+#   pacman -S mingw-w64-x86_64-SDL2 mingw-w64-x86_64-SDL2_ttf
+#   e rode este Makefile dentro do shell MINGW64. O binário sai como
+#   voidfall-pc.exe e precisa das DLLs do SDL2 ao lado dele
+#   (o MSYS2 já deixa as DLLs em /mingw64/bin — copie SDL2.dll e
+#   SDL2_ttf.dll para a pasta do jogo).
+#
+# O jogo lê os assets de ./assets (rode a partir da raiz do projeto).
+
+CC      ?= gcc
+CFLAGS  := -O2 -Wall -Wextra -std=c11
+CFLAGS  += $(shell pkg-config --cflags sdl2 SDL2_ttf)
+LDLIBS  := $(shell pkg-config --libs sdl2 SDL2_ttf) -lm
+
+SRC     := src/main.c src/assets.c
+TARGET  := voidfall-pc
+
+ifeq ($(OS),Windows_NT)
+TARGET  := voidfall-pc.exe
+endif
+
+.PHONY: all run smoke clean
+
+all: $(TARGET)
+
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) -o $@ $(SRC) $(LDLIBS)
+
+run: $(TARGET)
+	./$(TARGET)
+
+smoke: $(TARGET)
+	./$(TARGET) --smoke 18000
+
+clean:
+	rm -f $(TARGET) voidfall-pc voidfall-pc.exe

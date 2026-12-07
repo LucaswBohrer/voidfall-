@@ -1,0 +1,11 @@
+# build
+build/
+*.o
+*.nro
+*.elf
+*.nacp
+*.map
+voidfall-pc
+voidfall-pc.exe
+# romfs é gerado no build a partir de assets/
+romfs/font.ttf

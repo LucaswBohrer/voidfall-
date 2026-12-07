@@ -1,0 +1,2 @@
+laser_gun 501 416 0 0 laser_gun.rgba
+laser_bolt 200 28 0 0 laser_bolt.rgba
